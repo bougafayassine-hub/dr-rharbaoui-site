@@ -46,7 +46,7 @@ const FAQ = [
   ["Quand réaliser un bilan cardiaque ?", "En cas d'essoufflement, de douleur dans la poitrine, de palpitations, de malaise ou de jambes gonflées, mais aussi en prévention lorsqu'il existe des facteurs de risque : hypertension, diabète, cholestérol, tabac, antécédents familiaux. Votre médecin traitant peut vous orienter. Une douleur thoracique brutale ou intense est une urgence : appelez le 141."],
   ["Comment se déroule un électrocardiogramme ?", "Vous êtes allongé, torse dégagé. Des électrodes autocollantes sont posées sur la poitrine, les poignets et les chevilles. L'enregistrement dure quelques minutes, il est indolore et ne nécessite aucune préparation particulière."],
   ["À quoi sert un Holter tensionnel ?", "Il mesure votre tension automatiquement pendant 24 heures, dans votre vie de tous les jours et pendant le sommeil. Il évite les mesures faussées par le stress du cabinet et permet d'évaluer l'efficacité d'un traitement contre l'hypertension."],
-  ["Comment prendre rendez-vous au cabinet ?", "Par téléphone, au 06 87 92 16 58. Le cabinet est joignable 7j/7 et 24h/24 pour les urgences et les consultations à domicile ; pour une consultation sur place, appelez avant de vous déplacer pour confirmer le créneau. Pensez à apporter vos derniers comptes rendus, vos analyses récentes et la liste complète de vos médicaments."],
+  ["Comment prendre rendez-vous au cabinet ?", "Par téléphone, au 06 87 92 16 58. Le cabinet est ouvert 7j/7 jusqu'à 19h ; au-delà, un service d'urgence est assuré avec déplacement à domicile. Pour une consultation sur place, appelez avant de vous déplacer pour confirmer le créneau. Vous pouvez aussi laisser vos coordonnées dans le formulaire de rappel. Pensez à apporter vos derniers comptes rendus, vos analyses récentes et la liste complète de vos médicaments."],
   ["Où se situe le cabinet à Mohammedia ?", "Le cabinet se trouve à Hassania 2, Bloc A, N° 90, au 1er étage, à Mohammedia. Le bouton Itinéraire de la section Le cabinet ouvre le trajet dans Google Maps."]
 ];
 
@@ -230,9 +230,9 @@ if (!inPreview) {
 const nav = $('#nav'), burger = $('.nav__burger'), menu = $('#menu');
 burger.addEventListener('click', () => {
   const open = burger.getAttribute('aria-expanded') !== 'true';
-  burger.setAttribute('aria-expanded', open); menu.hidden = !open; document.body.style.overflow = open ? 'hidden' : '';
+  burger.setAttribute('aria-expanded', open); menu.hidden = !open; document.body.style.overflow = open ? 'hidden' : ''; document.body.classList.toggle('menu-open', open);
 });
-menu.addEventListener('click', e => { if (e.target.closest('a')) { burger.setAttribute('aria-expanded', false); menu.hidden = true; document.body.style.overflow = ''; } });
+menu.addEventListener('click', e => { if (e.target.closest('a')) { burger.setAttribute('aria-expanded', false); menu.hidden = true; document.body.style.overflow = ''; document.body.classList.remove('menu-open'); } });
 new IntersectionObserver(([e]) => {
   nav.classList.toggle('is-scrolled', !e.isIntersecting || e.boundingClientRect.top < -40);
   $('.callbar').classList.toggle('is-on', !e.isIntersecting);
@@ -270,6 +270,50 @@ $$('.rail').forEach(rail => {
   new ResizeObserver(sync).observe(rail);
   sync();
 });
+
+/* ---------- Ruban des pathologies ---------- */
+(() => {
+  const rb = $('.ribbon'); if (!rb) return;
+  const btn = $('.ribbon__pause', rb);
+  const set = paused => { rb.classList.toggle('is-paused', paused); btn.setAttribute('aria-pressed', paused); btn.setAttribute('aria-label', paused ? 'Reprendre le défilement' : 'Mettre en pause le défilement'); };
+  btn.addEventListener('click', () => set(!rb.classList.contains('is-paused')));
+  // mobile : un appui sur le ruban le met en pause, un second le relance
+  $('.ribbon__view', rb).addEventListener('click', () => { if (matchMedia('(hover: none)').matches) set(!rb.classList.contains('is-paused')); });
+})();
+
+/* ---------- Formulaire de rappel (Netlify Forms) ---------- */
+(() => {
+  const f = $('.rdv__form'); if (!f) return;
+  const status = $('.rdv__status', f);
+  const msgs = { nom: 'Indiquez votre nom.', telephone: 'Indiquez un numéro de téléphone valide.' };
+  const check = el => {
+    const err = $('#e-' + (el.name === 'telephone' ? 'tel' : el.name));
+    let ok = el.value.trim().length > 1;
+    if (el.name === 'telephone') ok = el.value.replace(/[^0-9]/g, '').length >= 9;
+    el.setAttribute('aria-invalid', !ok); if (err) err.textContent = ok ? '' : msgs[el.name];
+    return ok;
+  };
+  const req = $$('[required]', f);
+  req.forEach(el => el.addEventListener('blur', () => { if (el.value) check(el); }));
+  f.addEventListener('submit', async e => {
+    e.preventDefault();
+    const bad = req.filter(el => !check(el));
+    if (bad.length) { bad[0].focus(); return; }
+    const b = $('button[type=submit]', f); b.disabled = true; status.className = 'rdv__status'; status.textContent = 'Envoi en cours…';
+    try {
+      const res = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body: new URLSearchParams(new FormData(f)).toString() });
+      if (!res.ok) throw new Error(res.status);
+      f.reset(); status.classList.add('is-ok');
+      status.innerHTML = '<i class="ph ph-check-circle" aria-hidden="true"></i>Merci, votre demande est envoyée. Le secrétariat vous rappelle rapidement.';
+    } catch (err) {
+      status.classList.add('is-err');
+      status.innerHTML = /claude|anthropic|usercontent/.test(location.hostname)
+        ? "Aperçu : l'envoi sera actif une fois le site publié sur Netlify."
+        : "L'envoi n'a pas abouti. Appelez directement le cabinet au <a href=\"tel:+212687921658\">06 87 92 16 58</a>.";
+    }
+    b.disabled = false;
+  });
+})();
 
 /* ---------- Frises : chaque étape s'allume quand elle atteint le milieu de l'écran ---------- */
 $$('[data-tl]').forEach(tl => {

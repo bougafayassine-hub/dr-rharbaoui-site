@@ -271,14 +271,14 @@ $$('.rail').forEach(rail => {
   sync();
 });
 
-/* ---------- Ruban des pathologies ---------- */
+/* ---------- Bandeau des pathologies (bas du hero) ---------- */
 (() => {
-  const rb = $('.ribbon'); if (!rb) return;
-  const btn = $('.ribbon__pause', rb);
+  const rb = $('.hstrip'); if (!rb) return;
+  const btn = $('.hstrip__pause', rb);
   const set = paused => { rb.classList.toggle('is-paused', paused); btn.setAttribute('aria-pressed', paused); btn.setAttribute('aria-label', paused ? 'Reprendre le défilement' : 'Mettre en pause le défilement'); };
   btn.addEventListener('click', () => set(!rb.classList.contains('is-paused')));
-  // mobile : un appui sur le ruban le met en pause, un second le relance
-  $('.ribbon__band--front', rb).addEventListener('click', () => { if (matchMedia('(hover: none)').matches) set(!rb.classList.contains('is-paused')); });
+  // mobile : un appui sur le bandeau le met en pause, un second le relance
+  $('.hstrip__view', rb).addEventListener('click', () => { if (matchMedia('(hover: none)').matches) set(!rb.classList.contains('is-paused')); });
 })();
 
 /* ---------- Formulaire de rappel (Netlify Forms) ---------- */

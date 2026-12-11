@@ -1,4 +1,4 @@
-@font-face{font-family:"Phosphor";src:url("./Phosphor.woff2?v=16152e479d") format("woff2");font-weight:normal;font-style:normal;font-display:block}
+@font-face{font-family:"Phosphor";src:url("./Phosphor.woff2?v=1a81ff6712") format("woff2");font-weight:normal;font-style:normal;font-display:block}
 .ph{font-family:"Phosphor"!important;speak:never;font-style:normal;font-weight:normal;font-variant:normal;text-transform:none;line-height:1;display:inline-block;-webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale}
 .ph.ph-phone:before{content:"\e3b8"}
 .ph.ph-map-pin:before{content:"\e316"}
@@ -17,3 +17,15 @@
 .ph.ph-check-circle:before{content:"\e184"}
 .ph.ph-hand-coins:before{content:"\ea8c"}
 .ph.ph-paper-plane-tilt:before{content:"\e398"}
+.ph.ph-gauge:before{content:"\e628"}
+.ph.ph-pulse:before{content:"\e000"}
+.ph.ph-timer:before{content:"\e492"}
+.ph.ph-heart-half:before{content:"\ec48"}
+.ph.ph-drop:before{content:"\e210"}
+.ph.ph-drop-half-bottom:before{content:"\eb40"}
+.ph.ph-first-aid:before{content:"\e56e"}
+.ph.ph-wind:before{content:"\e5d2"}
+.ph.ph-wave-sine:before{content:"\ea9a"}
+.ph.ph-person:before{content:"\e3a8"}
+.ph.ph-footprints:before{content:"\ea88"}
+.ph.ph-shield-check:before{content:"\e40c"}

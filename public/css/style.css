@@ -527,35 +527,36 @@ body:not(.reviewing) .flag{display:none}
 .hero__hours strong{font-size:17px;font-weight:600;letter-spacing:-.015em;color:var(--ink)}
 @media (max-width:560px){.hero__hours{flex-direction:column;gap:16px}}
 
-/* ---------- Ruban des pathologies : deux bandes croisées ---------- */
-.ribbon{position:relative;display:grid;align-items:center;overflow:hidden;padding:clamp(40px,4.5vw,64px) 0;margin-top:clamp(8px,1vw,16px)}
-.ribbon__band{grid-area:1/1;width:112%;margin-left:-6%;overflow:hidden}
-.ribbon__band--front{position:relative;z-index:2;background:var(--indigo);transform:rotate(-2.4deg)}
-.ribbon__band--back{z-index:1;background:var(--ink);transform:rotate(2.4deg)}
-.ribbon__track{display:flex;width:max-content;animation:ribbon 80s linear infinite;will-change:transform}
-.ribbon__band--back .ribbon__track{animation-direction:reverse;animation-duration:95s}
-.ribbon__set{display:flex;align-items:center;list-style:none;margin:0;padding:0}
-.ribbon__set li{display:flex;align-items:center;white-space:nowrap;color:#fff;font-size:clamp(19px,1.9vw,27px);font-weight:600;letter-spacing:-.02em;padding:clamp(16px,1.6vw,22px) 0}
-.ribbon__set li::after{content:"\e2a8";font-family:"Phosphor";font-weight:400;font-size:.72em;margin:0 clamp(20px,2.2vw,34px);color:#C9D0F5}
-.ribbon__band--back .ribbon__set li{color:rgba(255,255,255,.55);font-weight:500}
-.ribbon__band--back .ribbon__set li::after{color:#8C97D9}
-@keyframes ribbon{to{transform:translate3d(-50%,0,0)}}
-@media (hover:hover){.ribbon:hover .ribbon__track{animation-play-state:paused}}
-.ribbon.is-paused .ribbon__track{animation-play-state:paused}
-.ribbon__pause{all:unset;box-sizing:border-box;position:absolute;z-index:3;right:clamp(16px,3vw,40px);bottom:8px;width:44px;height:44px;border-radius:999px;background:#fff;display:grid;place-items:center;cursor:pointer;box-shadow:0 8px 20px -10px rgba(21,29,56,.4)}
-.ribbon__pause:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
-.ribbon__pause span{width:10px;height:12px;border-left:3px solid var(--ink);border-right:3px solid var(--ink);box-sizing:border-box}
-.ribbon.is-paused .ribbon__pause span{width:0;height:0;border-style:solid;border-width:6px 0 6px 10px;border-color:transparent transparent transparent var(--ink);margin-left:3px}
+/* ---------- Bandeau des pathologies, intégré en bas du hero ---------- */
+.hero__panel{--strip:72px}
+.hero__copy{padding-bottom:calc(clamp(32px,3vw,48px) + var(--strip))}
+.hstrip{position:absolute;z-index:4;left:0;right:0;bottom:0;height:var(--strip);display:flex;align-items:center;background:rgba(255,255,255,.66);-webkit-backdrop-filter:blur(16px) saturate(1.4);backdrop-filter:blur(16px) saturate(1.4);border-top:1px solid rgba(70,90,199,.14)}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){.hstrip{background:rgba(255,255,255,.94)}}
+.hstrip__view{flex:1;min-width:0;height:100%;overflow:hidden;-webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent);mask-image:linear-gradient(90deg,transparent,#000 7%,#000 93%,transparent)}
+.hstrip__track{display:flex;width:max-content;height:100%;animation:hstrip 75s linear infinite;will-change:transform}
+.hstrip__set{display:flex;align-items:center;list-style:none;margin:0;padding:0;height:100%}
+.hstrip__set li{display:flex;align-items:center;gap:10px;white-space:nowrap;font-size:17px;font-weight:500;letter-spacing:-.012em;color:var(--ink)}
+.hstrip__set li i{font-size:21px;color:var(--indigo)}
+.hstrip__set li::after{content:"";width:6px;height:6px;border-radius:1.5px;background:var(--indigo);opacity:.35;transform:rotate(45deg);margin:0 clamp(26px,2.6vw,40px)}
+@keyframes hstrip{to{transform:translate3d(-50%,0,0)}}
+@media (hover:hover){.hstrip:hover .hstrip__track{animation-play-state:paused}}
+.hstrip.is-paused .hstrip__track{animation-play-state:paused}
+.hstrip__pause{all:unset;box-sizing:border-box;flex:none;width:40px;height:40px;margin:0 16px 0 6px;border-radius:999px;border:1.5px solid rgba(70,90,199,.25);display:grid;place-items:center;cursor:pointer;transition:background-color .2s,border-color .2s}
+.hstrip__pause:hover{background:#fff;border-color:var(--indigo)}
+.hstrip__pause:focus-visible{outline:3px solid var(--indigo);outline-offset:2px}
+.hstrip__pause span{width:9px;height:11px;border-left:2.5px solid var(--ink);border-right:2.5px solid var(--ink);box-sizing:border-box}
+.hstrip.is-paused .hstrip__pause span{width:0;height:0;border-style:solid;border-width:5.5px 0 5.5px 9px;border-color:transparent transparent transparent var(--ink);margin-left:3px}
 @media (max-width:560px){
-  .ribbon__band--front{transform:rotate(-3.5deg)}
-  .ribbon__band--back{transform:rotate(3.5deg)}
-  .ribbon__band{width:130%;margin-left:-15%}
-  .ribbon__track{animation-duration:60s}
-  .ribbon__pause{bottom:2px;width:40px;height:40px}
+  .hero__panel{--strip:60px}
+  .hstrip__set li{font-size:15.5px}
+  .hstrip__set li i{font-size:19px}
+  .hstrip__track{animation-duration:55s}
+  .hstrip__pause{width:36px;height:36px;margin-right:10px}
 }
 @media (prefers-reduced-motion:reduce){
-  .ribbon__track{animation:none}
-  .ribbon__pause{display:none}
+  .hstrip__track{animation:none}
+  .hstrip__pause{display:none}
+  .hstrip__view{overflow-x:auto;scrollbar-width:none}
 }
 
 /* ---------- Docteur : badge et accueil ---------- */

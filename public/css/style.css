@@ -107,7 +107,7 @@ sup{font-size:.6em;line-height:0}
 .portrait__label{font-size:15px;font-weight:600;letter-spacing:-.01em;position:relative}
 .portrait__spec{font-size:13px;line-height:1.45;color:var(--ink-2);margin-top:6px;position:relative}
 .hero__copy{grid-column:1;grid-row:1}.hero__visual{grid-column:2;grid-row:1}
-.hero__heart{--vh:clamp(440px,36vw,560px);grid-column:2;grid-row:1;position:relative;z-index:0;justify-self:center;align-self:end;width:auto;max-width:none;height:calc(var(--vh)*.98);margin:0 0 calc(var(--vh)*-.03);pointer-events:none;filter:drop-shadow(0 30px 40px rgba(21,29,56,.18));transform-origin:50% 60%;animation:beat 5.2s ease-in-out infinite}
+.hero__heart{--vh:clamp(440px,36vw,560px);grid-column:2;grid-row:1;position:relative;z-index:0;justify-self:center;align-self:start;width:auto;max-width:none;height:calc(var(--vh)*1.08);margin:clamp(28px,3vw,56px) 0 0;pointer-events:none;filter:drop-shadow(0 30px 40px rgba(21,29,56,.18));transform-origin:50% 60%;animation:beat 5.2s ease-in-out infinite}
 @keyframes beat{0%,100%{transform:translateY(0) rotate(-2deg) scale(1)}8%{transform:translateY(-2px) rotate(-2deg) scale(1.018)}14%{transform:translateY(-1px) rotate(-2deg) scale(1.004)}20%{transform:translateY(-3px) rotate(-2deg) scale(1.012)}50%{transform:translateY(-14px) rotate(-.5deg) scale(1.002)}}
 .note{position:absolute;z-index:3;display:flex;align-items:center;gap:12px;background:#fff;border-radius:var(--r-md);padding:14px 18px 14px 14px;font-size:15px;font-weight:600;line-height:1.25;letter-spacing:-.01em;box-shadow:0 12px 30px -12px rgba(21,29,56,.22)}
 .note i{width:40px;height:40px;border-radius:12px;background:var(--lav);color:var(--indigo);display:grid;place-items:center;font-size:22px}

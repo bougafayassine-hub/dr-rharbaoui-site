@@ -594,6 +594,8 @@ body:not(.reviewing) .flag{display:none}
 @media (max-width:900px){.rdv{grid-template-columns:1fr}}
 @media (max-width:560px){.rdv__form{grid-template-columns:1fr}.rdv__send .btn{width:100%}}
 .menu-open .callbar,.menu-open .review{display:none}
+.facts{justify-content:center;text-align:center}
+@media (max-width:560px){.facts{align-items:center}.facts li{justify-content:center;text-align:left}}
 
 /* production : une seule photo dans la galerie */
 .gallery{grid-template-columns:1fr}

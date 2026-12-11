@@ -278,7 +278,7 @@ $$('.rail').forEach(rail => {
   const set = paused => { rb.classList.toggle('is-paused', paused); btn.setAttribute('aria-pressed', paused); btn.setAttribute('aria-label', paused ? 'Reprendre le défilement' : 'Mettre en pause le défilement'); };
   btn.addEventListener('click', () => set(!rb.classList.contains('is-paused')));
   // mobile : un appui sur le ruban le met en pause, un second le relance
-  $('.ribbon__view', rb).addEventListener('click', () => { if (matchMedia('(hover: none)').matches) set(!rb.classList.contains('is-paused')); });
+  $('.ribbon__band--front', rb).addEventListener('click', () => { if (matchMedia('(hover: none)').matches) set(!rb.classList.contains('is-paused')); });
 })();
 
 /* ---------- Formulaire de rappel (Netlify Forms) ---------- */
